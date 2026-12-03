@@ -5,7 +5,7 @@
 ## 安装
 
 1. 先装 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)（x64）；
-2. 下载 [DalamudProxyTool.exe](https://github.com/Leyndell31/tiny-toolbox/releases/download/dalamud-proxy-tool/dalamud-proxy-tool.exe)，双击运行，免安装。
+2. 下载 [dalamud-proxy-tool.exe](https://github.com/Leyndell31/tiny-toolbox/releases/download/dalamud-proxy-tool/dalamud-proxy-tool.exe)，双击运行，免安装。
 
 ## 使用
 
