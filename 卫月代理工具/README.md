@@ -18,3 +18,9 @@
 游戏已经在跑的话，要先退出游戏、从这个启动器重新进，新进程才会继承代理。
 
 源码在 `DalamudProxyTool/`，用 Visual Studio 2026 打开 `.csproj` 或直接 `dotnet publish` 即可。
+
+## 许可证
+
+MIT，见仓库根目录的 [LICENSE](../LICENSE)。
+
+本项目与 XIVLauncherCN、卫月（Dalamud）、Clash 及其图形客户端的开发者无关，只是通过环境变量给启动器进程设置代理。

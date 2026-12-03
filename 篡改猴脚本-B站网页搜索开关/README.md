@@ -13,3 +13,7 @@
 关闭后只影响新记录，旧历史保留；B 站自己的「清空搜索历史」仍然可用。
 
 支持 `www` / `space` / `t` / `search.bilibili.com`。
+
+## 许可证
+
+MIT，见仓库根目录的 [LICENSE](../LICENSE)。
