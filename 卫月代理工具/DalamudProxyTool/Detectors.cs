@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Text.Json;
 using Microsoft.Win32;
 
@@ -162,19 +162,39 @@ internal static class AppLog
 {
     private static readonly object Gate = new();
 
+    /// <summary>单个日志文件的上限，超过后滚动到 app.old.log，只保留一份旧日志。</summary>
+    private const long MaxLogBytes = 1024 * 1024;
+
     private static readonly string LogDirectory = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "DalamudProxyTool");
 
     private static readonly string LogFile = Path.Combine(LogDirectory, "app.log");
 
+    private static readonly string BackupLogFile = Path.Combine(LogDirectory, "app.old.log");
+
     public static void Write(string message)
     {
         try
         {
             Directory.CreateDirectory(LogDirectory);
+
             lock (Gate)
             {
+                try
+                {
+                    var info = new FileInfo(LogFile);
+                    if (info.Exists && info.Length > MaxLogBytes)
+                    {
+                        File.Delete(BackupLogFile);
+                        File.Move(LogFile, BackupLogFile);
+                    }
+                }
+                catch
+                {
+                    // 滚动失败就继续写当前文件
+                }
+
                 File.AppendAllText(
                     LogFile,
                     $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {message}{Environment.NewLine}");
