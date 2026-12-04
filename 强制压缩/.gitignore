@@ -1,0 +1,21 @@
+# 编译产物
+ext/
+pkg/
+payload/
+logs/
+分发/
+*.msix
+*.exe
+*.obj
+*.lib
+*.exp
+*.res
+*.pdb
+*.ilk
+
+# 签名私钥：绝不入库，仓库里只保留公开的 .cer
+*.pfx
+cert/dev.*
+
+# stage.ps1 从私钥导出，每次构建重新生成
+ForceZip.cer

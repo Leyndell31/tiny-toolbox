@@ -1,0 +1,7 @@
+﻿#include <windows.h>
+
+101 RCDATA "../payload/ForceZip.msix"
+102 RCDATA "../payload/forcezip.cer"
+103 RCDATA "../payload/setup.ps1"
+
+1 24 "installer.manifest"
