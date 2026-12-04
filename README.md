@@ -8,6 +8,7 @@
 |---|---|---|
 | [卫月代理工具](卫月代理工具/) | 只让 XIVLauncherCN（卫月）和游戏进程里的卫月走本地 Clash，不开系统代理 | [下载 exe](https://github.com/Leyndell31/tiny-toolbox/releases/download/dalamud-proxy-tool/dalamud-proxy-tool.exe) |
 | [篡改猴脚本 - B站网页搜索开关](篡改猴脚本-B站网页搜索开关/) | 在 B 站搜索历史旁加一个开关，关掉后不再记录新搜索 | [安装脚本](https://github.com/Leyndell31/tiny-toolbox/releases/download/bilibili-search-history-toggle/bilibili-search-history-toggle.user.js) |
+| [强制压缩](强制压缩/) | 右键「应用扩展」里的「强制压缩（占用文件）」，带 7-Zip -ssw 把被 Word/WPS 打开的文件也打进 .7z | [下载 exe](https://github.com/Leyndell31/tiny-toolbox/releases/download/forcezip/forcezip-setup.exe) |
 
 ## 许可证
 
