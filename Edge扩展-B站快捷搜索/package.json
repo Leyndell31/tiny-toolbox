@@ -1,0 +1,10 @@
+{
+  "name": "bilibili-quick-search-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "B站快捷搜索 Edge 扩展的本地开发与测试配置，不打包进扩展。",
+  "scripts": {
+    "test": "node tests/extension.test.mjs"
+  }
+}

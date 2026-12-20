@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>B站快捷搜索</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="brand">
+        <img
+          class="brand-icon"
+          src="icons/icon32.png"
+          width="30"
+          height="30"
+          alt=""
+        >
+        <div class="brand-copy">
+          <h1>B站快捷搜索</h1>
+          <p>划词右键，或在这里直接搜</p>
+        </div>
+      </header>
+
+      <form id="search-form" class="search-form" novalidate>
+        <div class="search-box">
+          <input
+            id="search-input"
+            class="search-input"
+            name="keyword"
+            type="text"
+            placeholder="搜索你感兴趣的内容"
+            aria-label="要搜索的 B 站内容"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            autofocus
+          >
+          <button
+            id="search-button"
+            class="search-button"
+            type="submit"
+            aria-label="在 B 站搜索"
+            title="在 B 站搜索"
+            disabled
+          >
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              aria-hidden="true"
+            >
+              <circle
+                cx="10.7"
+                cy="10.7"
+                r="6.4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.15"
+              />
+              <path
+                d="M15.55 15.55 21 21"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <p class="hint">
+        <span class="keycap">Enter</span>
+        <span>搜索</span>
+        <span class="hint-dot" aria-hidden="true">·</span>
+        <span>选中文字后右键也能搜</span>
+      </p>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

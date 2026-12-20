@@ -1,0 +1,222 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --ink: #171a23;
+  --muted: #737988;
+  --line: #dfe2eb;
+  --field-bg: #ffffff;
+  --focus-ring: rgba(245, 111, 158, 0.16);
+  --focus-border: #ef78a1;
+  --keycap-bg: #f3f4f8;
+  --keycap-line: #e1e3eb;
+  --keycap-ink: #5c6271;
+  --pink: #fb7299;
+  --violet: #ad79ea;
+  --blue: #00aeec;
+  --shadow: 0 10px 28px rgba(26, 32, 52, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1d25;
+    --ink: #f6f7fb;
+    --muted: #a7aaba;
+    --line: #3a3c4b;
+    --field-bg: #252631;
+    --focus-ring: rgba(250, 133, 172, 0.2);
+    --focus-border: #f18aad;
+    --keycap-bg: #2b2d39;
+    --keycap-line: #444758;
+    --keycap-ink: #c3c6d4;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 376px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
+    system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.popup {
+  padding: 16px 18px 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.brand-icon {
+  display: block;
+  flex: none;
+  border-radius: 8px;
+  filter: drop-shadow(0 2px 4px rgba(248, 108, 154, 0.2));
+}
+
+.brand-copy {
+  min-width: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.brand p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.search-form {
+  margin: 0;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 4px 5px 4px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--field-bg);
+  box-shadow: 0 2px 8px rgba(26, 32, 52, 0.04);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--focus-border);
+  box-shadow:
+    0 0 0 3px var(--focus-ring),
+    0 3px 10px rgba(26, 32, 52, 0.06);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 36px;
+  caret-color: var(--pink);
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+  opacity: 0.86;
+}
+
+.search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--violet) 52%, var(--blue) 100%);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 3px 9px rgba(153, 102, 204, 0.26);
+  transition:
+    transform 0.12s ease,
+    filter 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.search-button:hover:not(:disabled) {
+  filter: brightness(1.06) saturate(1.04);
+}
+
+.search-button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.96);
+}
+
+.search-button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.search-button:disabled {
+  opacity: 0.38;
+  cursor: default;
+  box-shadow: none;
+}
+
+.search-icon {
+  display: block;
+  pointer-events: none;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 11px 2px 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.keycap {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--keycap-line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--keycap-bg);
+  color: var(--keycap-ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+.hint-dot {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-box,
+  .search-button {
+    transition: none;
+  }
+}
