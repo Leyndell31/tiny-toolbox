@@ -11,9 +11,11 @@
 - 空内容不搜索；自动去掉首尾空白、合并连续空白；不保存输入，也不保存搜索历史。
 - 界面为中文；图标为原创设计（粉蓝渐变圆角方块、放大镜与渐变播放三角）。
 
-## 安装状态
+## 安装
 
-v1.0.0 已于 2026-12-20 提交 Microsoft Edge 加载项商店审核，页面状态为 **In review**（官方提示约 7 个工作日内回复）。通过审核并发布后，这里会补上正式的商店“获取”链接；当前还没有公开安装链接。
+**[在 Microsoft Edge 加载项商店安装 B站快捷搜索](https://microsoftedge.microsoft.com/addons/detail/b%E7%AB%99%E5%BF%AB%E6%8D%B7%E6%90%9C%E7%B4%A2/glpcjjgcjjgdhdehikidbjmbamhlfilb)**
+
+v1.0.0 已于 2026-12-20 通过 Microsoft Edge 审核并上架。安装后可在工具栏的扩展菜单中固定图标，方便点击弹出搜索框。
 
 扩展工程在 `extension/`，由 Partner Center 上传的扩展包在 `dist/`。本地临时加载只用于开发测试，不面向普通用户。
 
@@ -65,7 +67,7 @@ Edge 端到端测试覆盖：扩展加载、service worker、菜单注册、弹�
 
 ## 版本记录
 
-- **1.0.0**（2026-12-20）：首个版本，已提交 Microsoft Edge 商店审核。划词右键搜索 + 工具栏弹窗搜索；仅 `contextMenus` 权限；原创图标。
+- **1.0.0**（2026-12-20）：首个版本，已通过 Microsoft Edge 商店审核并上架。划词右键搜索 + 工具栏弹窗搜索；仅 `contextMenus` 权限；原创图标。
 
 ## 许可证
 

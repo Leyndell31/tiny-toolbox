@@ -1,4 +1,6 @@
-# Edge 商店上架资料（草稿，待用户确认后填写）
+# Edge 商店上架资料（2026-12-20 已审核上架）
+
+- 商店页面：https://microsoftedge.microsoft.com/addons/detail/b%E7%AB%99%E5%BF%AB%E6%8D%B7%E6%90%9C%E7%B4%A2/glpcjjgcjjgdhdehikidbjmbamhlfilb
 
 ## 扩展名称
 
