@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "划词快捷翻译",
+  "version": "0.11.0",
+  "description": "轻量划词翻译：选中文字后右键点“翻译”，或点击工具栏图标输入查询。中英互译；英汉/汉英词典与在线翻译对照，可选音色朗读；内置离线词典，联网时可同时显示火山引擎和百度翻译的结果。",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://translate.volcengineapi.com/*",
+    "https://fanyi-api.baidu.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "划词快捷翻译",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
