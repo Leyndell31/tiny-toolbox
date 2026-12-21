@@ -1,0 +1,38 @@
+CC-CEDICT — Chinese-English dictionary data
+==========================================
+
+This extension includes cc-cedict.json, a transformed snapshot of CC-CEDICT.
+
+Source project: CC-CEDICT, published by MDBG
+  https://cc-cedict.org/
+  https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+
+Snapshot used for this build:
+  Official CC-CEDICT Editor GZip export
+  https://cc-cedict.org/editor/editor_export_cedict.php?c=gz
+  Header date: 2026-12-21T10:02:36Z
+  Entries: 125,611
+  Original .txt.gz SHA-256:
+  dca71996915c1167f14d2dad553a5fb31d5a074aebd78a403169e2e688cd18e6
+
+License:
+  Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+  The full legal text is included beside this file as CC-BY-SA-4.0.txt.
+
+Attribution:
+  CC-CEDICT contributors and MDBG.
+  Original CEDICT Copyright (C) 1997, 1998 Paul Andrew Denisowski.
+  CC-CEDICT is a community-maintained continuation of CEDICT.
+
+Changes made for this extension:
+  The CC-CEDICT text export was parsed and converted to the compact JSON file
+  cc-cedict.json by tools/build_cedict.py. Numeric-tone pinyin was converted
+  to tone marks. Each entry is stored as:
+    [traditional, simplified (or null when same), pinyin, definitions[]]
+  No definitions were removed. The extension groups simplified and traditional
+  headwords at runtime.
+
+The derived dictionary data in cc-cedict.json is distributed under
+CC BY-SA 4.0. The extension's original source code is licensed separately
+(MIT); CC-CEDICT's data license does not change the license of the code.
