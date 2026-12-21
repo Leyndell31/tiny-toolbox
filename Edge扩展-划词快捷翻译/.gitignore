@@ -1,0 +1,14 @@
+# 本地开发笔记，不随公开仓库发布
+DEVNOTES.md
+
+# 测试生成物（真实截图、含本机路径的报告）
+tests/artifacts/
+
+# Python / 编辑器 / 系统临时文件
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
