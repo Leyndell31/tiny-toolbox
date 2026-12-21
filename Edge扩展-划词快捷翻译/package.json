@@ -1,0 +1,12 @@
+{
+  "name": "huaci-quick-translate-extension",
+  "version": "0.11.0",
+  "private": true,
+  "type": "module",
+  "description": "划词快捷翻译 Edge 扩展的本地开发与测试配置，不打包进扩展。",
+  "scripts": {
+    "test": "node tests/extension.test.mjs",
+    "test:e2e": "node tests/edge-e2e.mjs",
+    "package": "python tools/package_extension.py"
+  }
+}
