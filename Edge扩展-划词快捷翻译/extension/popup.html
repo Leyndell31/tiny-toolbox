@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>划词快捷翻译</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-icon" src="icons/icon32.png" width="34" height="34" alt="">
+          <div class="brand-copy">
+            <h1>划词快捷翻译</h1>
+            <p>划词或输入，中英互译</p>
+          </div>
+        </div>
+        <button id="open-options" class="icon-button" type="button" aria-label="打开翻译设置" title="翻译设置">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm8.1 4.7v-1.8l-2-.5a6.6 6.6 0 0 0-.6-1.4l1.1-1.7-1.3-1.3-1.7 1.1a6.6 6.6 0 0 0-1.4-.6l-.5-2h-1.8l-.5 2a6.6 6.6 0 0 0-1.4.6L9.5 6.2 8.2 7.5l1.1 1.7a6.6 6.6 0 0 0-.6 1.4l-2 .5v1.8l2 .5c.13.5.33.97.6 1.4l-1.1 1.7 1.3 1.3 1.7-1.1c.43.27.9.47 1.4.6l.5 2h1.8l.5-2c.5-.13.97-.33 1.4-.6l1.7 1.1 1.3-1.3-1.1-1.7c.27-.43.47-.9.6-1.4l2-.5Z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </header>
+
+      <form id="translate-form" class="translate-form" novalidate>
+        <div class="input-box">
+          <textarea
+            id="translate-input"
+            class="translate-input"
+            name="text"
+            rows="1"
+            maxlength="1000"
+            placeholder="输入英文或中文，自动翻译"
+            aria-label="要翻译的文字"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="send"
+            autofocus
+          ></textarea>
+          <button id="translate-button" class="translate-button" type="submit" aria-label="翻译" title="翻译（Enter）" disabled>
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="hint">
+          <span class="keycap">Enter</span><span>翻译</span>
+          <span class="hint-dot" aria-hidden="true">·</span>
+          <span><span class="keycap">Shift</span> + <span class="keycap">Enter</span> 换行</span>
+        </p>
+      </form>
+
+      <p id="setup-hint" class="setup-hint" hidden></p>
+
+      <section id="result-region" class="result-region" aria-live="polite" hidden>
+        <div class="result-meta">
+          <span id="result-source" class="result-source"></span>
+          <div class="result-actions">
+            <button id="copy-button" class="copy-button" type="button">复制</button>
+          </div>
+        </div>
+        <div id="result-content" class="result-content"></div>
+      </section>
+
+      <footer class="footer">
+        <span>Key 仅保存在本机</span>
+        <button id="open-options-footer" class="text-button" type="button">翻译设置</button>
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
