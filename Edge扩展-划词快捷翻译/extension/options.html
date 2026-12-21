@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>划词快捷翻译 · 设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-head">
+        <img src="icons/icon48.png" width="48" height="48" alt="">
+        <div>
+          <h1>划词快捷翻译 · 设置</h1>
+          <p>英文单词会同时显示 ECDICT 词典释义与在线翻译；中文词条会同时显示 CC-CEDICT 汉英词典（拼音、英文释义）与在线英文译文，方便对照；其他语言、短语和句子调用在线翻译。</p>
+        </div>
+      </header>
+
+      <form id="settings-form" novalidate>
+        <section class="card">
+          <h2>使用方法</h2>
+          <p class="usage">在普通网页上选中文字，打开右键菜单，点击 <strong>翻译“…”</strong> 即可查看结果：<strong>中文译为英文；英文、德语、俄语等译为中文</strong>。英文单词会显示 ECDICT 词典 + 在线翻译对照；中文词条会显示 CC-CEDICT 汉英词典 + 在线英文译文对照，整句或未收录组合词则只有在线译文。未配置在线凭据或在线翻译失败时，仍会显示本地词典（如有）并给出提示。也可以点击工具栏图标，在弹窗输入框中翻译。原文和译文后的小喇叭可以分别朗读原文和译文；词典词头后的喇叭读英文原词或中文原文。<strong>选中文字本身不会自动弹出窗口。</strong></p>
+        </section>
+
+        <section class="card" id="voice-card">
+          <h2>朗读音色（可选）</h2>
+          <p class="intro">不选就自动使用浏览器默认音色。下面列出这台电脑上 Edge 可用的语音；选好后点底部“保存设置”，再重新打开弹窗或刷新网页。</p>
+          <div class="field-row voice-grid">
+            <div class="field">
+              <label for="voice-en">英文音色</label>
+              <div class="voice-control">
+                <select id="voice-en" aria-describedby="voice-en-help"></select>
+                <button id="preview-en" class="button secondary voice-preview" type="button">试听</button>
+              </div>
+              <p id="voice-en-help" class="help">用于英文原文和英文译文。</p>
+            </div>
+            <div class="field">
+              <label for="voice-zh">中文音色</label>
+              <div class="voice-control">
+                <select id="voice-zh" aria-describedby="voice-zh-help"></select>
+                <button id="preview-zh" class="button secondary voice-preview" type="button">试听</button>
+              </div>
+              <p id="voice-zh-help" class="help">用于中文原文和中文译文。</p>
+            </div>
+          </div>
+          <p id="voice-status" class="help voice-status" role="status" aria-live="polite">正在读取系统语音…</p>
+        </section>
+
+        <section class="card">
+          <h2>在线翻译源</h2>
+          <p class="intro">勾选多个源时，每次翻译会同时请求所有已启用且凭据完整的源，并把各自的译文一起显示（某个源失败时显示它的错误，不影响其他源）。至少勾选一个并填好凭据；内置离线词典不需要 Key。</p>
+          <div class="provider-grid" role="group" aria-label="启用的翻译源">
+            <label class="provider-option">
+              <input type="checkbox" id="enable-volcengine" name="enabled-provider" value="volcengine">
+              <span class="provider-copy">
+                <strong>火山引擎文本翻译</strong>
+                <span>国内直连；中英双向；目前每月前 200 万字符免费</span>
+              </span>
+            </label>
+            <label class="provider-option">
+              <input type="checkbox" id="enable-baidu" name="enabled-provider" value="baidu">
+              <span class="provider-copy">
+                <strong>百度翻译 · 通用文本翻译</strong>
+                <span>国内直连；中英双向；个人认证高级版每月 100 万字符免费</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section id="volc-panel" class="card provider-panel" hidden>
+          <h2>火山引擎文本翻译凭据</h2>
+          <p class="intro">在火山引擎控制台开通“机器翻译 → 文本翻译”，然后在“访问控制 → AccessKey 管理”创建 AccessKey。使用主账号的长期密钥风险较高，建议创建只有机器翻译权限的子用户密钥。</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="volc-ak">AccessKey ID</label>
+              <input id="volc-ak" type="text" autocomplete="off" spellcheck="false" placeholder="例如 AKLT...">
+            </div>
+            <div class="field">
+              <label for="volc-sk">Secret Access Key</label>
+              <input id="volc-sk" type="password" autocomplete="off" spellcheck="false" placeholder="填写对应的 Secret Access Key">
+            </div>
+          </div>
+          <p class="help">火山引擎使用请求签名鉴权，不是普通 API Key；扩展会在本地用 Secret 计算签名。免费额度用完后会计费，请在控制台设置消费预警。</p>
+        </section>
+
+        <section id="baidu-panel" class="card provider-panel" hidden>
+          <h2>百度翻译凭据</h2>
+          <p class="intro">在百度翻译开放平台用已有百度账号登录，完成开发者/个人认证，开通“通用文本翻译”并创建应用后，在“开发者信息”或应用信息里查看 APP ID 和密钥。免费额度与版本以官网控制台为准。</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="baidu-appid">APP ID</label>
+              <input id="baidu-appid" type="text" autocomplete="off" spellcheck="false" placeholder="例如 2026...">
+            </div>
+            <div class="field">
+              <label for="baidu-key">密钥</label>
+              <input id="baidu-key" type="password" autocomplete="off" spellcheck="false" placeholder="填写应用对应的密钥">
+            </div>
+          </div>
+          <p class="help">百度通用文本翻译使用 APP ID + 密钥做 MD5 签名；扩展在本机计算签名并直接请求百度接口。密钥不会写进扩展包或上传到开发者服务器。免费额度用完后可能产生费用，请在开放平台设置额度提醒。</p>
+        </section>
+
+        <div class="actions">
+          <button id="save-button" class="button primary" type="submit">保存设置</button>
+          <button id="test-button" class="button secondary" type="button">保存并测试连接</button>
+          <span id="status" class="status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="testing-note">“测试连接”会真实向每个已启用且有凭据的源各发送一次 <code>Hello</code>（同时请求），每个源各消耗极少量字符额度。</p>
+      </form>
+
+      <section class="card security-card">
+        <h2>关于密钥保存</h2>
+        <p>AccessKey ID / Secret Access Key、百度翻译 APP ID / 密钥只保存在本机 Edge 的扩展本地存储（<code>chrome.storage.local</code>）中，不会写入扩展包，也不会随 Edge 账号同步。它们没有额外的密码加密，能访问你的 Windows 账户或 Edge 配置目录的人可能读取到，因此请不要在共享电脑上保存长期密钥。</p>
+        <p>对外分享或被他人安装的扩展包里不包含你的任何密钥；对方需要填写自己的凭据，消耗的也是他自己的额度。测试完成后如果不再使用，可以清空这里的字段并保存。</p>
+      </section>
+
+      <footer class="page-foot">划词快捷翻译 · 设置只保存在本机</footer>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
