@@ -1,6 +1,6 @@
-# Edge 加载项商店上架文案（v0.11.0）
+# Edge 加载项商店上架文案（v0.11.0 · 已上架）
 
-> 适用于 Microsoft Edge Add-ons / Partner Center。提交前按当时的 Edge 开发者政策复核；最终隐私政策须以公网可访问的 URL 提供。
+> **2026-12-29 已通过 Microsoft Edge 加载项商店审核并上架**：<https://microsoftedge.microsoft.com/addons/detail/%E5%88%92%E8%AF%8D%E5%BF%AB%E6%8D%B7%E7%BF%BB%E8%AF%91/hkphjcbkdpdibljkgckghbiefeafcegi>（扩展 ID：`hkphjcbkdpdibljkgckghbiefeafcegi`）。以下保留本次上架使用的文案，供后续版本更新和商店资料核对。
 
 ## 名称
 
