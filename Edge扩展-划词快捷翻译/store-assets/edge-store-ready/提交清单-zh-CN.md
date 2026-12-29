@@ -1,5 +1,9 @@
 # Microsoft Edge 加载项提交清单（中文界面版）· 划词快捷翻译 v0.11.0
 
+> **状态：0.11.0 已于 2026-12-29 通过 Microsoft Edge 加载项商店审核并上架。**  
+> 商店页面：<https://microsoftedge.microsoft.com/addons/detail/%E5%88%92%E8%AF%8D%E5%BF%AB%E6%8D%B7%E7%BF%BB%E8%AF%91/hkphjcbkdpdibljkgckghbiefeafcegi>（扩展 ID：`hkphjcbkdpdibljkgckghbiefeafcegi`）。  
+> 本清单保留为 0.11.0 上架记录，并供后续版本更新时参考；重新提交时以当时 Partner Center 页面为准。
+
 本文按 **Microsoft 合作伙伴中心的中文界面** 编写，用来填写“划词快捷翻译”的 Microsoft Edge 扩展上架资料。提交与发布由账号持有人本人操作；项目里不含任何真实 API 密钥。
 
 > 页面名称以 Microsoft Learn 中文文档为准。不同时间的中文界面可能有少量措辞差异（例如“隐私政策”也可能显示为“隐私策略”、“公共”也可能写作“公开”），按意思对应即可。
