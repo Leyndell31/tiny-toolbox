@@ -4,9 +4,9 @@
 
 ![图标](store-assets/icon-512.png)
 
-当前版本 **0.11.0** 为本地完成、Microsoft Edge 商店提交资料已准备好的版本（尚未上传/提交认证）。
+当前版本 **0.11.0** 已于 2026-12-29 通过 Microsoft Edge 加载项商店审核并上架。
 
-公开仓库：[Edge扩展 - 划词快捷翻译](https://github.com/Leyndell31/tiny-toolbox/tree/main/Edge%E6%89%A9%E5%B1%95-%E5%88%92%E8%AF%8D%E5%BF%AB%E6%8D%B7%E7%BF%BB%E8%AF%91) · [下载最新扩展包（GitHub Release）](https://github.com/Leyndell31/tiny-toolbox/releases/download/huaci-quick-translate/huaci-quick-translate.zip) · [公开隐私政策](https://github.com/Leyndell31/tiny-toolbox/blob/main/Edge%E6%89%A9%E5%B1%95-%E5%88%92%E8%AF%8D%E5%BF%AB%E6%8D%B7%E7%BF%BB%E8%AF%91/%E9%9A%90%E7%A7%81%E6%94%BF%E7%AD%96.md)
+[在 Microsoft Edge 加载项商店安装](https://microsoftedge.microsoft.com/addons/detail/%E5%88%92%E8%AF%8D%E5%BF%AB%E6%8D%B7%E7%BF%BB%E8%AF%91/hkphjcbkdpdibljkgckghbiefeafcegi) · [公开仓库](https://github.com/Leyndell31/tiny-toolbox/tree/main/Edge%E6%89%A9%E5%B1%95-%E5%88%92%E8%AF%8D%E5%BF%AB%E6%8D%B7%E7%BF%BB%E8%AF%91) · [下载扩展包（GitHub Release）](https://github.com/Leyndell31/tiny-toolbox/releases/download/huaci-quick-translate/huaci-quick-translate.zip) · [公开隐私政策](https://github.com/Leyndell31/tiny-toolbox/blob/main/Edge%E6%89%A9%E5%B1%95-%E5%88%92%E8%AF%8D%E5%BF%AB%E6%8D%B7%E7%BF%BB%E8%AF%91/%E9%9A%90%E7%A7%81%E6%94%BF%E7%AD%96.md)
 
 ## 功能
 
@@ -48,7 +48,7 @@
 
 ## 安装与使用
 
-当前尚未发布到 Edge 加载项商店。开发/自用可以在 `edge://extensions` 打开“开发人员模式”，点击“加载解压缩的扩展”，选择本项目的 `extension` 目录。
+已在 [Microsoft Edge 加载项商店](https://microsoftedge.microsoft.com/addons/detail/%E5%88%92%E8%AF%8D%E5%BF%AB%E6%8D%B7%E7%BF%BB%E8%AF%91/hkphjcbkdpdibljkgckghbiefeafcegi) 上架（扩展 ID：`hkphjcbkdpdibljkgckghbiefeafcegi`），点击“获取”安装即可。开发/自用也可以在 `edge://extensions` 打开“开发人员模式”，点击“加载解压缩的扩展”，选择本项目的 `extension` 目录，或使用 GitHub Release 的扩展包。
 
 首次安装后：
 
@@ -138,7 +138,9 @@
 
 ## 商店上架
 
-Microsoft Edge Add-ons 的提交资料已经整理在 [store-assets/edge-store-ready/提交清单-zh-CN.md](store-assets/edge-store-ready/提交清单-zh-CN.md)：包括可上传的 300×300 logo、2 张 1280×800 截图、可选的小/大推广图、`listing-zh-CN.md`（名称、简短描述、详细描述、搜索词）、隐私/权限填写说明和审核备注草稿。安装包为 `dist/huaci-quick-translate-0.11.0.zip`。提交前仍需你用自己的 Partner Center 账号操作；公开可访问的隐私政策 URL 可直接使用上面的 GitHub 页面链接。
+**0.11.0 已于 2026-12-29 通过 Microsoft Edge 加载项商店审核并上架**：[划词快捷翻译](https://microsoftedge.microsoft.com/addons/detail/%E5%88%92%E8%AF%8D%E5%BF%AB%E6%8D%B7%E7%BF%BB%E8%AF%91/hkphjcbkdpdibljkgckghbiefeafcegi)（扩展 ID：`hkphjcbkdpdibljkgckghbiefeafcegi`）。
+
+Microsoft Edge Add-ons 的提交资料保留在 [store-assets/edge-store-ready/提交清单-zh-CN.md](store-assets/edge-store-ready/提交清单-zh-CN.md)：包括 300×300 logo、2 张 1280×800 截图、可选的小/大推广图、`listing-zh-CN.md`（名称、简短描述、详细描述、搜索词）、权限/隐私填写说明和认证说明模板，供后续版本更新与商店资料核对使用。对应安装包为 `dist/huaci-quick-translate-0.11.0.zip`。
 
 ## 开发与验证
 
@@ -174,7 +176,7 @@ python tools/package_extension.py
 
 ## 版本记录
 
-- **0.11.0**（2026-12-21）：按用户澄清把“同时启用”从自动回退改为**同时请求、同时显示**。`settings.js` 移除 `primaryProvider`（旧字段丢弃），保留 `enabledProviders` 双源同时启用与 v0.9 迁移。`translation-service.js` 改为 `Promise.all` 并发调用所有已启用且有凭据的源：返回结果分别保存在 `translations` / `errors`（纯翻译 `kind:'multi'`）或 `onlineTranslations` / `onlineErrors`（词典命中 `kind:'combined'`），按 `enabledProviders` 固定顺序；每个源成功/失败单独保留。部分成功仍返回成功译文和失败源错误；两个都失败时纯翻译抛、词典命中保留词典并内联 `ALL_PROVIDERS_FAILED`；只有全部候选源都成功的完整结果才缓存，部分成功/失败不缓存；单源启用保留旧单源结果；`testProvider` 并发查询并返回所有结果/错误。`popup.js`/`content.js` 重写在线结果渲染：每个成功源一个 `.online-panel[data-provider]` 在线译文面板（来源标题 + 译文 + 该源 target 喇叭），每个失败源一个独立错误面板；`getSpeechEntries` 为每个成功译文返回带 `provider` 的 target 条目；单词命中词典时显示词典 + 两源在线译文，短语显示两源面板；来源标签/页脚汇总为“ECDICT/CC-CEDICT 词典 + 火山引擎文本翻译 + 百度翻译”或失败时“火山引擎文本翻译未完成”等。设置页删除“首选翻译源”下拉，说明改为同时请求，测试连接同时向每源发送 `Hello` 并显示每源结果；保存/勾选状态保持。`manifest`/`package` 0.11.0，description 改为同时显示火山/百度结果。测试：**33 项单元通过**（并发返回词典+两源、短语两源、部分成功+错误、全部失败、缓存及部分失败不缓存、`testProvider` 两源、speech provider 条目）；**37 项 Edge E2E 通过**（短语弹窗双在线面板、部分失败两源面板、单词浮层词典+两源三块、双源 `testProvider`）。所有在线测试为假凭据/mock，未调用真实 API。
+- **0.11.0**（2026-12-21；2026-12-29 通过 Microsoft Edge 加载项商店审核并上架，扩展 ID `hkphjcbkdpdibljkgckghbiefeafcegi`）：按用户澄清把“同时启用”从自动回退改为**同时请求、同时显示**。`settings.js` 移除 `primaryProvider`（旧字段丢弃），保留 `enabledProviders` 双源同时启用与 v0.9 迁移。`translation-service.js` 改为 `Promise.all` 并发调用所有已启用且有凭据的源：返回结果分别保存在 `translations` / `errors`（纯翻译 `kind:'multi'`）或 `onlineTranslations` / `onlineErrors`（词典命中 `kind:'combined'`），按 `enabledProviders` 固定顺序；每个源成功/失败单独保留。部分成功仍返回成功译文和失败源错误；两个都失败时纯翻译抛、词典命中保留词典并内联 `ALL_PROVIDERS_FAILED`；只有全部候选源都成功的完整结果才缓存，部分成功/失败不缓存；单源启用保留旧单源结果；`testProvider` 并发查询并返回所有结果/错误。`popup.js`/`content.js` 重写在线结果渲染：每个成功源一个 `.online-panel[data-provider]` 在线译文面板（来源标题 + 译文 + 该源 target 喇叭），每个失败源一个独立错误面板；`getSpeechEntries` 为每个成功译文返回带 `provider` 的 target 条目；单词命中词典时显示词典 + 两源在线译文，短语显示两源面板；来源标签/页脚汇总为“ECDICT/CC-CEDICT 词典 + 火山引擎文本翻译 + 百度翻译”或失败时“火山引擎文本翻译未完成”等。设置页删除“首选翻译源”下拉，说明改为同时请求，测试连接同时向每源发送 `Hello` 并显示每源结果；保存/勾选状态保持。`manifest`/`package` 0.11.0，description 改为同时显示火山/百度结果。测试：**33 项单元通过**（并发返回词典+两源、短语两源、部分成功+错误、全部失败、缓存及部分失败不缓存、`testProvider` 两源、speech provider 条目）；**37 项 Edge E2E 通过**（短语弹窗双在线面板、部分失败两源面板、单词浮层词典+两源三块、双源 `testProvider`）。所有在线测试为假凭据/mock，未调用真实 API。
 - **0.10.0**（2026-12-21，已被 0.11.0 取代）：按用户要求**移除 Azure 在线源**并**允许同时启用火山引擎和百度翻译**。删除 `extension/lib/azure.js`，移除 Azure 凭据/接入点/词典查询代码、设置 UI、来源标签、三个 Azure `host_permissions` 与相关测试；`text.js` 清掉 Azure 专用目标语言常量。`settings.js` 新结构为 `enabledProviders`（默认 `['volcengine','baidu']`）、`primaryProvider`（默认 `volcengine`）、两源凭据与 speech；旧 v0.9 的 `provider` 单选会自动迁移：原 provider 作为首选，如果另一个源已有完整凭据则自动一起启用，旧 `azure` 字段被丢弃。`translation-service.js` 重写在线调度：只从已启用且凭据完整的源里按“首选→另一个启用源”顺序调用；首选失败自动尝试备用，成功结果带 `fallbackFrom`；两个都失败抛 `ALL_PROVIDERS_FAILED`（消息/detail 汇总两源错误，不含密钥），词典命中时以 `translationError` 内联同样提示并保留本地词典；失败不缓存，成功按可用源顺序+方向+文本缓存，改首选/勾选/凭据会走新缓存键；`testProvider` 跟随同样顺序且仍绕过词典/缓存。设置页改为两个复选框 + “首选翻译源”下拉：可同时启用两源、取消首选自动选剩余源、未勾选源隐藏凭据面板但不删值；保存/测试连接状态会显示实际使用源及自动备用情况。`popup.js` 的未配置提示改为检查任一已启用源是否有凭据；`popup.js`/`content.js` 错误动作对 `ALL_PROVIDERS_FAILED` 显示“去设置”。manifest/package 0.10.0、描述改为火山/百度并自动切换；隐私政策/上架文案同步为两个国内源。测试：**34 项单元通过**（移除 6 项 Azure 专用测试、新增双源设置迁移/验证和自动回退/缓存/双失败/`testProvider` 用例）；**35 项 Edge E2E 通过**（Azure UI 不存在、默认双选、取消首选自动切换、保存双凭据、模拟火山 503→签名百度备用成功及 `fallbackFrom`）。所有自动测试为假凭据/mock，未调用真实 API。
 - **0.9.0**（2026-12-21，已被 0.10.0 取代）：新增第三个在线翻译源 **百度翻译 · 通用文本翻译**，用于和火山引擎互为备份。新增 `extension/lib/baidu.js`：纯 JS RFC 1321 MD5（Web Crypto 不提供 MD5）对 UTF-8 `appid + q + salt + key` 签名；`buildBaiduRequest` 生成 `application/x-www-form-urlencoded` POST（`q`、`from=auto`、`to=zh|en`、`appid`、`salt`、`sign`）到 `https://fanyi-api.baidu.com/api/trans/vip/translate`；`baiduTranslate` 解析 `trans_result[].dst` 并拼接多行，映射百度 52001/52002/52003/54001/54003/54004/54005/58000/58001/58002/90107、HTTP/网络/超时错误，不泄露密钥。`settings` 新增 `baidu:{appId,secretKey}`、provider `baidu`、`hasCredentials`；`translation-service` 的 `translate`/`testProvider` 按所选源路由百度并继续与 ECDICT/CC-CEDICT 对照。设置页新增第三个源卡片、“百度翻译凭据”面板（APP ID/密钥）和切换逻辑；`popup`/`content` 的来源标签/页脚新增“百度翻译”。`manifest` 增加 `https://fanyi-api.baidu.com/*` 主机权限、版本 0.9.0。README 新增百度 API 注册流程/额度/许可说明，隐私政策与上架文案更新为三种在线源。测试：**40 项单元通过**（新增 MD5 与 `crypto` 对照、签名/表单编码、响应解析/多行、错误映射、service 路由/测试连接）；**36 项 Edge E2E 通过**（新增设置页百度切换/保存、真实后台签名请求+mock 翻译响应、testProvider）。**未用真实百度密钥调用真实接口，需用户按流程注册后手测。**
 - **0.8.0**（2026-12-21，已被 0.9.0 取代）：按用户反馈改为**每次打开工具栏弹窗都是空白**。移除 `background.js` 对 `chrome.storage.session.lastPopupState` 的写入，移除 `popup.js` 的恢复读取；弹窗只保留当前页面内存状态，关闭/鼠标移出使其消失时（`pagehide`）取消尚未完成的序号、停止朗读、清空输入/结果/状态；再次打开会删除旧版本遗留的 `lastPopupState`。词典/音色/翻译设置仍保存在 `chrome.storage.local`，不受影响。隐私政策/上架文案/README 更新为“不保存弹窗输入或结果”。测试 35 单测 + 33 E2E 通过（新增无 session 写入、重开空白/聚焦/旧状态清理；音色偏好测试改为空白弹窗内用 mock 提供商重新翻译）。
